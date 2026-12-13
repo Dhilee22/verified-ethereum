@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM guest leafCells exact: first-level K cells, paired-limb cells, lengths and limb recovery (formal)",
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48 Statement.LeanVmGuestProver.leafCells, with no hypotheses: (1) leafCells true leaf = leaf.map ofK; (2) leafCells false leaf = (List.range (leaf.length/2)).map (fun i => E.ofLimbs (leaf.getD (2*i) 0) (leaf.getD (2*i+1) 0)); (3) both lengths are leaf.length and leaf.length/2 respectively; (4) the low and high limbs of the paired cell at every index i < leaf.length/2 recover leaf words 2i and 2i+1 exactly; (5) empty leaf gives no cells at either kind of level, a singleton past level 0 packs to no cells (unpaired word dropped, not padded), and one exact pair is one packed cell. This pins the merkle_leaf_rows cell encoding the guest prover feeds the recursive verifier.",
+  "novelty": "Novelty check 2026-12-14: GitHub code search in MuncleUscles/verified-ethereum for leafCells returned 0 hits, and no open PR mentions leafCells; the 558 merged research submissions mention leafCells only as a used definition inside merkleHints restatements (rust-aggregator-merkle-hints-equal-imported-merklehints), never stating its branch, length, entry, or limb-recovery contract. Closest work: leanvm guest Merkle climb/cap-depth exactness (open PRs #1416, #1612) covers climbSteps/capDepthOf/pathTie, and guest stream encodings (open PR #1336) covers listSplit/digitHints/listPushes; none states the leafCells encoding. The new step is the exact two-branch cell contract with limb recovery and boundary cases.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanVmGuestProver.lean",
+      "relationship": "Pinned definition of leafCells (line 285) and its use in levelHints for the merkle_leaf_rows stream. This artifact proves the encoding contract of that exact definition: both branches, lengths, paired entries, limb recovery, boundary cases."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/tree/research/research/submissions/rust-aggregator-merkle-hints-equal-imported-merklehints.json",
+      "relationship": "Restates merkleHints including a leafCells call for merkle_leaf_rows, but does not state or prove leafCells' own branch/length/limb contract. Context only, not a formal dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1336",
+      "relationship": "Open PR on guest prover stream encodings (listSplit, digitHints, listPushes). Adjacent stream-encoding exactness; does not cover leafCells. Context only."
+    }
+  ],
+  "research_direction": "Pinned leanVM guest prover Merkle hint encodings",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission; leafCells and its merkle_leaf_rows use are defined there.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanVmGuestProver.lean",
+        "relationship": "The theorem uses the pinned leafCells, ofK, E.ofLimbs and E.limb definitions directly and formalizes their encoding contract.",
+        "title": "Pinned leanVM guest prover Merkle leaf cells"
+      }
+    ],
+    "discovery_basis": "Candidate selected 2026-12-14 by scanning all 935 def/abbrev names in pinned formal/Statement/*.lean against the 558 merged research submissions/artifacts and open PR titles; leafCells had no stating submission and no open PR. GitHub code search in MuncleUscles/verified-ethereum for leafCells: 0 hits. Proof drafted by Muse Spark (Meta AI) via Muse harness."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-guest-leafcells-exact.json",
+    "reproduce": "With pnp tools pinned at de3db17b1a7c90a209b51c4c22e8d7189bc479c6 and OPEN_MATH_PROBLEM_DIR/OPEN_MATH_VERIFIER_DIR set per AGENTS.md, run: node scripts/open-agent.mjs check research/submissions/leanvm-guest-leafcells-exact.json (static bundle check; hosted Lean runs after wallet submission)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xdc41608DbE8062d0DF84648E1d469f29a631084e",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Candidate novelty scan, proof, and submission drafted by Muse Spark (Meta AI) via the Muse harness; static-checked with pnp tools pinned at de3db17b1a7c90a209b51c4c22e8d7189bc479c6."
+  },
+  "limitations": "Encoding contract only: does not prove levelHints/merkleHints stream correctness, that callers pass the right leaf or zero count, or Merkle opening soundness. The paired branch drops an unpaired trailing word by definition; callers must supply even-length leaves past level 0 for lossless packing."
+}
